@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shortcut_notes_short">Notes</string>
+    <string name="shortcut_notes_long">Class Notes</string>
+    <string name="shortcut_qr_short">Scan QR</string>
+    <string name="shortcut_qr_long">Scan Attendance QR</string>
+    <string name="shortcut_cbt_short">CBT Mock</string>
+    <string name="shortcut_cbt_long">CBT Simulator</string>
+    <string name="shortcut_updates_short">Updates</string>
+    <string name="shortcut_updates_long">Class Updates</string>
+</resources>

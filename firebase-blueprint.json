@@ -1,0 +1,1388 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private academic profile for a logged-in Michael Okpara University of Agriculture, Umudike (MOUAU) student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "matricNumber": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "collegeId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "level": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "semester": {
+          "type": "string",
+          "enum": ["First Semester", "Second Semester"]
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "longestStreak": {
+          "type": "integer"
+        },
+        "lastStudyDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^$|^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "totalStudyDays": {
+          "type": "integer"
+        },
+        "cyberTrackEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "collegeId",
+        "department",
+        "level",
+        "semester",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseEnrollment": {
+      "title": "CourseEnrollment",
+      "description": "An MOUAU course registered on a student's personal dashboard.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "collegeId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "level": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "units": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "courseCode",
+        "courseTitle",
+        "collegeId",
+        "department",
+        "level",
+        "units",
+        "createdAt"
+      ]
+    },
+    "StudentAssignment": {
+      "title": "StudentAssignment",
+      "description": "A course assignment created or solved by an authenticated student on their dashboard.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "collegeId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "level": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "mode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "solved", "submitted"]
+        },
+        "finalAnswer": {
+          "type": "string",
+          "maxLength": 15000
+        },
+        "stepByStep": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "keyConcepts": {
+          "type": "array"
+        },
+        "verificationChecklist": {
+          "type": "array"
+        },
+        "attachmentName": {
+          "type": "string",
+          "maxLength": 150
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "courseCode",
+        "courseTitle",
+        "collegeId",
+        "level",
+        "mode",
+        "title",
+        "question",
+        "dueDate",
+        "status",
+        "finalAnswer",
+        "stepByStep",
+        "keyConcepts",
+        "verificationChecklist",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssignmentFollowUp": {
+      "title": "AssignmentFollowUp",
+      "description": "A follow-up tutoring message belonging to a specific student assignment.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "tutor"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 25000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["studentId", "role", "text", "createdAt"]
+    },
+    "CourseLecture": {
+      "title": "CourseLecture",
+      "description": "Saved lecture notes, worked examples, and self-check questions for an MOUAU course topic.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "collegeId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20
+        },
+        "level": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "overview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "lectureNotes": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60000
+        },
+        "workedExamples": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30000
+        },
+        "learningObjectives": {
+          "type": "array"
+        },
+        "practiceQuestions": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "courseCode",
+        "courseTitle",
+        "collegeId",
+        "level",
+        "topic",
+        "overview",
+        "lectureNotes",
+        "workedExamples",
+        "learningObjectives",
+        "practiceQuestions",
+        "createdAt"
+      ]
+    },
+    "CbtAttempt": {
+      "title": "CbtAttempt",
+      "description": "Completed timed CBT mock exam attempt owned by a student.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "totalQuestions": {
+          "type": "integer"
+        },
+        "correctCount": {
+          "type": "integer"
+        },
+        "scorePercent": {
+          "type": "integer"
+        },
+        "durationSeconds": {
+          "type": "integer"
+        },
+        "weakTopics": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "courseCode",
+        "courseTitle",
+        "topic",
+        "totalQuestions",
+        "correctCount",
+        "scorePercent",
+        "durationSeconds",
+        "weakTopics",
+        "createdAt"
+      ]
+    },
+    "GpaRecord": {
+      "title": "GpaRecord",
+      "description": "Saved 5.0-scale Nigerian university semester GPA snapshot.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "semesterLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "gpa": {
+          "type": "number"
+        },
+        "totalUnits": {
+          "type": "integer"
+        },
+        "totalPoints": {
+          "type": "number"
+        },
+        "courses": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "semesterLabel",
+        "gpa",
+        "totalUnits",
+        "totalPoints",
+        "courses",
+        "createdAt"
+      ]
+    },
+    "FlashcardDeck": {
+      "title": "FlashcardDeck",
+      "description": "Active-recall study flashcard deck generated for an MOUAU course or lecture.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "cards": {
+          "type": "array"
+        },
+        "masteredCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "courseCode",
+        "courseTitle",
+        "topic",
+        "cards",
+        "masteredCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TimetableItem": {
+      "title": "TimetableItem",
+      "description": "Weekly lecture/study schedule slot or upcoming exam/test countdown item.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["class", "exam"]
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "dayOfWeek": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "startTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "endTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "examDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "venue": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "slotType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "kind",
+        "courseCode",
+        "title",
+        "dayOfWeek",
+        "startTime",
+        "endTime",
+        "examDate",
+        "venue",
+        "slotType",
+        "createdAt"
+      ]
+    },
+    "CyberProgress": {
+      "title": "CyberProgress",
+      "description": "Private learner progress across optional ethical hacking rooms and CTF machines.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["room", "machine"]
+        },
+        "completedTasks": {
+          "type": "array"
+        },
+        "userFlagCaptured": {
+          "type": "boolean"
+        },
+        "rootFlagCaptured": {
+          "type": "boolean"
+        },
+        "xpEarned": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "itemId",
+        "kind",
+        "completedTasks",
+        "userFlagCaptured",
+        "rootFlagCaptured",
+        "xpEarned",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CyberPublicProfile": {
+      "title": "CyberPublicProfile",
+      "description": "Non-PII public leaderboard profile for learners participating in optional CyberRange labs.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32
+        },
+        "rankTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "roomsSolved": {
+          "type": "integer"
+        },
+        "machinesSolved": {
+          "type": "integer"
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "handle",
+        "rankTitle",
+        "xp",
+        "roomsSolved",
+        "machinesSolved",
+        "isPublic",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Live or archived class attendance session using an open general QR code.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "courseTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "venue": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "lecturerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "rotationSeconds": {
+          "type": "integer"
+        },
+        "hallLat": {
+          "type": "number"
+        },
+        "hallLng": {
+          "type": "number"
+        },
+        "radiusMeters": {
+          "type": "integer"
+        },
+        "isOpen": {
+          "type": "boolean"
+        },
+        "attendeeCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "courseCode",
+        "courseTitle",
+        "venue",
+        "lecturerName",
+        "rotationSeconds",
+        "isOpen",
+        "attendeeCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Verified student attendance check-in entry for a specific class session.",
+      "type": "object",
+      "properties": {
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "attendeeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "matricNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "level": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "checkedInAtMs": {
+          "type": "integer"
+        },
+        "distanceMeters": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "studentId",
+        "sessionId",
+        "attendeeName",
+        "matricNumber",
+        "department",
+        "level",
+        "email",
+        "checkedInAtMs",
+        "createdAt"
+      ]
+    },
+    "AttendanceAdmin": {
+      "title": "AttendanceAdmin",
+      "description": "Delegated admin email granted access to manage the class attendance section.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "addedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "addedByEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "note",
+        "addedByUid",
+        "addedByEmail",
+        "createdAt"
+      ]
+    },
+    "LectureHall": {
+      "title": "LectureHall",
+      "description": "GPS-scanned MOUAU lecture hall saved by an authorized attendance admin for 50m geofencing.",
+      "type": "object",
+      "properties": {
+        "hallId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "collegeOrZone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "defaultRadiusMeters": {
+          "type": "integer"
+        },
+        "scannedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "scannedByEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "hallId",
+        "name",
+        "collegeOrZone",
+        "lat",
+        "lng",
+        "defaultRadiusMeters",
+        "scannedByUid",
+        "scannedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RegisteredUser": {
+      "title": "RegisteredUser",
+      "description": "Minimal verified account directory entry visible only to the user and the primary portal owner for admin delegation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "department": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "department",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseRepGateConfig": {
+      "title": "CourseRepGateConfig",
+      "description": "Primary-admin-only secret and rotation settings for generating and verifying time-based Course Rep access codes.",
+      "type": "object",
+      "properties": {
+        "accessSecret": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 128,
+          "pattern": "^[a-f0-9]+$"
+        },
+        "periodSeconds": {
+          "type": "integer",
+          "description": "Time window in seconds before the Course Rep access code rotates."
+        },
+        "grantHours": {
+          "type": "integer",
+          "description": "Hours a verified Course Rep session remains active before re-verification is required."
+        },
+        "secretVersion": {
+          "type": "integer",
+          "description": "Monotonic version incremented when rotating the master secret to revoke old Course Rep passes."
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "accessSecret",
+        "periodSeconds",
+        "grantHours",
+        "secretVersion",
+        "updatedByEmail",
+        "updatedAt"
+      ]
+    },
+    "CourseRepSettings": {
+      "title": "CourseRepSettings",
+      "description": "Non-secret Course Rep policy metadata (rotation window, pass duration, active key version) readable by signed-in users.",
+      "type": "object",
+      "properties": {
+        "periodSeconds": {
+          "type": "integer",
+          "description": "Time window in seconds before the Course Rep access code rotates."
+        },
+        "grantHours": {
+          "type": "integer",
+          "description": "Hours a verified Course Rep session remains active."
+        },
+        "secretVersion": {
+          "type": "integer",
+          "description": "Active key version matching CourseRepGateConfig."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "periodSeconds",
+        "grantHours",
+        "secretVersion",
+        "updatedAt"
+      ]
+    },
+    "RegisteredCourseRep": {
+      "title": "RegisteredCourseRep",
+      "description": "Course Representative registered by the primary coordinator or authorized lecturers with registration number, name, and email for automated personal rotating code delivery.",
+      "type": "object",
+      "properties": {
+        "repKey": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 24,
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "matricNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "normalizedName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "repKey",
+        "matricNumber",
+        "fullName",
+        "normalizedName",
+        "isActive",
+        "createdByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CourseRepVerification": {
+      "title": "CourseRepVerification",
+      "description": "Course Representative verification record storing reg number, live camera-snap hash, and time-based code proof.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "matricNumber": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "repKey": {
+          "type": "string",
+          "minLength": 24,
+          "maxLength": 24,
+          "pattern": "^[a-f0-9]{24}$"
+        },
+        "photoHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "cameraVerified": {
+          "type": "boolean"
+        },
+        "verifiedCode": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 8,
+          "pattern": "^[a-f0-9]{8}$"
+        },
+        "secretVersion": {
+          "type": "integer"
+        },
+        "grantHours": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "matricNumber",
+        "repKey",
+        "photoHash",
+        "cameraVerified",
+        "verifiedCode",
+        "secretVersion",
+        "grantHours",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassNote": {
+      "title": "ClassNote",
+      "description": "Official school-given lecture note uploaded by an active Course Rep or coordinator and readable by verified students.",
+      "type": "object",
+      "properties": {
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "courseTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "weekOrTopic": { "type": "string", "maxLength": 80 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "level": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "content": { "type": "string", "minLength": 0, "maxLength": 25000 },
+        "resourceUrl": { "type": "string", "maxLength": 500 },
+        "attachmentKind": { "type": "string", "enum": ["none", "pdf", "image"] },
+        "attachmentName": { "type": "string", "maxLength": 150 },
+        "attachmentMimeType": { "type": "string", "enum": ["", "application/pdf", "image/jpeg", "image/png", "image/webp"] },
+        "attachmentSize": { "type": "integer", "minimum": 0, "maximum": 10500000 },
+        "attachmentChunkCount": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "isPublished": { "type": "boolean" },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploadedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "uploadedByRole": { "type": "string", "enum": ["Course Rep", "Coordinator"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "noteId", "courseCode", "courseTitle", "title", "weekOrTopic", "department",
+        "level", "content", "resourceUrl", "isPublished", "uploadedByUid",
+        "uploadedByName", "uploadedByRole", "createdAt", "updatedAt"
+      ]
+    },
+    "ClassNoteChunk": {
+      "title": "ClassNoteChunk",
+      "description": "Base64-encoded chunk of an uploaded PDF or image attached to a ClassNote.",
+      "type": "object",
+      "properties": {
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chunkIndex": { "type": "integer", "minimum": 0, "maximum": 19 },
+        "mimeType": { "type": "string", "enum": ["application/pdf", "image/jpeg", "image/png", "image/webp"] },
+        "data": { "type": "string", "minLength": 1, "maxLength": 720000 },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "noteId", "chunkIndex", "mimeType", "data", "uploadedByUid", "createdAt"
+      ]
+    },
+    "ClassAssignment": {
+      "title": "ClassAssignment",
+      "description": "Official school-given assignment uploaded by an active Course Rep or coordinator and readable by verified students.",
+      "type": "object",
+      "properties": {
+        "assignmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseCode": { "type": "string", "minLength": 2, "maxLength": 30 },
+        "courseTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "instructions": { "type": "string", "minLength": 1, "maxLength": 25000 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "level": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "resourceUrl": { "type": "string", "maxLength": 500 },
+        "isPublished": { "type": "boolean" },
+        "uploadedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploadedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "uploadedByRole": { "type": "string", "enum": ["Course Rep", "Coordinator"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "assignmentId", "courseCode", "courseTitle", "title", "instructions", "dueDate",
+        "department", "level", "resourceUrl", "isPublished", "uploadedByUid",
+        "uploadedByName", "uploadedByRole", "createdAt", "updatedAt"
+      ]
+    },
+    "ClassAnnouncement": {
+      "title": "ClassAnnouncement",
+      "description": "Pinned class announcement, venue change, reschedule notice, or live poll posted by a verified Course Rep or coordinator.",
+      "type": "object",
+      "properties": {
+        "announcementId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["general", "venue", "reschedule", "poll"] },
+        "courseCode": { "type": "string", "maxLength": 30 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "body": { "type": "string", "maxLength": 5000 },
+        "department": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "level": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "isPinned": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "pollOptions": { "type": "array" },
+        "pollClosed": { "type": "boolean" },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdByRole": { "type": "string", "enum": ["Course Rep", "Coordinator"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "announcementId", "category", "courseCode", "title", "body", "department",
+        "level", "isPinned", "isPublished", "pollOptions", "pollClosed",
+        "createdByUid", "createdByName", "createdByRole", "createdAt", "updatedAt"
+      ]
+    },
+    "AnnouncementVote": {
+      "title": "AnnouncementVote",
+      "description": "Single verified student vote on a live class poll, keyed by voterUid so each student votes at most once.",
+      "type": "object",
+      "properties": {
+        "announcementId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "voterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "optionIndex": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementId", "voterUid", "optionIndex", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private profile document owned strictly by the authenticated student."
+    },
+    "/students/{studentId}/enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/CourseEnrollment" },
+      "description": "Registered MOUAU courses for the student's dashboard."
+    },
+    "/students/{studentId}/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/StudentAssignment" },
+      "description": "Course assignments and AI-assisted solutions owned by the student."
+    },
+    "/students/{studentId}/assignments/{assignmentId}/followUps/{messageId}": {
+      "schema": { "$ref": "#/entities/AssignmentFollowUp" },
+      "description": "Follow-up tutor messages nested under a student's assignment."
+    },
+    "/students/{studentId}/lectures/{lectureId}": {
+      "schema": { "$ref": "#/entities/CourseLecture" },
+      "description": "Saved course teaching notes and study guides owned by the student."
+    },
+    "/students/{studentId}/cbtAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/CbtAttempt" },
+      "description": "Completed timed CBT exam attempts and weak-topic diagnostics."
+    },
+    "/students/{studentId}/gpaRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/GpaRecord" },
+      "description": "Saved 5.0-scale semester GPA records."
+    },
+    "/students/{studentId}/flashcardDecks/{deckId}": {
+      "schema": { "$ref": "#/entities/FlashcardDeck" },
+      "description": "Interactive flashcard decks for quick course revision."
+    },
+    "/students/{studentId}/timetableItems/{itemId}": {
+      "schema": { "$ref": "#/entities/TimetableItem" },
+      "description": "Weekly timetable slots and exam countdowns."
+    },
+    "/students/{studentId}/cyberProgress/{itemId}": {
+      "schema": { "$ref": "#/entities/CyberProgress" },
+      "description": "Private ethical hacking room and machine progress owned by the student."
+    },
+    "/cyberProfiles/{studentId}": {
+      "schema": { "$ref": "#/entities/CyberPublicProfile" },
+      "description": "Non-PII public leaderboard profile for learners opting into CyberRange rankings."
+    },
+    "/students/{studentId}/attendanceSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/AttendanceSession" },
+      "description": "Class attendance sessions created and hosted by authorized attendance admins."
+    },
+    "/students/{studentId}/attendanceSessions/{sessionId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Individual student check-in records submitted with one-submission-per-IP enforcement."
+    },
+    "/attendanceAdmins/{adminEmail}": {
+      "schema": { "$ref": "#/entities/AttendanceAdmin" },
+      "description": "Authorized admin emails permitted to open and manage class attendance."
+    },
+    "/lectureHalls/{hallId}": {
+      "schema": { "$ref": "#/entities/LectureHall" },
+      "description": "GPS-pinned MOUAU lecture halls saved by authorized attendance admins."
+    },
+    "/registeredUsers/{studentId}": {
+      "schema": { "$ref": "#/entities/RegisteredUser" },
+      "description": "Verified account email directory readable only by the account owner and primary portal admin."
+    },
+    "/appSecurity/{docId}": {
+      "schema": { "$ref": "#/entities/CourseRepGateConfig" },
+      "description": "Primary-admin-only secret and time-window settings for Course Rep access code verification."
+    },
+    "/courseRepSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/CourseRepSettings" },
+      "description": "Non-secret Course Rep rotation and pass-expiry metadata readable by signed-in users."
+    },
+    "/registeredCourseReps/{repKey}": {
+      "schema": { "$ref": "#/entities/RegisteredCourseRep" },
+      "description": "Primary-coordinator-managed roster of approved Course Reps used to derive and verify per-rep time-based codes."
+    },
+    "/courseReps/{studentId}": {
+      "schema": { "$ref": "#/entities/CourseRepVerification" },
+      "description": "Course Representative verification records granting time-limited QR code generator access."
+    },
+    "/classNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/ClassNote" },
+      "description": "Official school-given lecture notes uploaded by verified Course Reps or coordinators."
+    },
+    "/classNotes/{noteId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ClassNoteChunk" },
+      "description": "Chunked PDF or image file payloads attached to a class note, kept out of the note list feed."
+    },
+    "/classAssignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/ClassAssignment" },
+      "description": "Official school-given assignments uploaded by verified Course Reps or coordinators."
+    },
+    "/classAnnouncements/{announcementId}": {
+      "schema": { "$ref": "#/entities/ClassAnnouncement" },
+      "description": "Real-time class announcements, venue changes, reschedules, and live polls posted by verified Course Reps or coordinators."
+    },
+    "/classAnnouncements/{announcementId}/votes/{voterUid}": {
+      "schema": { "$ref": "#/entities/AnnouncementVote" },
+      "description": "One vote document per verified student per poll, storing no email or PII."
+    }
+  }
+}

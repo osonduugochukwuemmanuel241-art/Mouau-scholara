@@ -1,0 +1,138 @@
+export interface MouauHallPreset {
+  id: string;
+  name: string;
+  collegeOrZone: string;
+  lat: number | null;
+  lng: number | null;
+  defaultRadiusMeters: number;
+  verifiedOnCampus: boolean;
+}
+
+export const MOUAU_HALL_PRESETS: MouauHallPreset[] = [
+  {
+    id: 'anyim_pius_auditorium',
+    name: 'Senator Anyim Pius Anyim Auditorium',
+    collegeOrZone: 'CEET / Central Campus',
+    lat: 5.4789,
+    lng: 7.5419,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: true,
+  },
+  {
+    id: 'mouau_main_campus_pavilion',
+    name: 'MOUAU Main Campus / Pavilion Axis',
+    collegeOrZone: 'Central Campus',
+    lat: 5.48066,
+    lng: 7.54569,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: true,
+  },
+  {
+    id: 'ceet_lecture_hall_1',
+    name: 'CEET Lecture Hall 1',
+    collegeOrZone: 'CEET (Engineering)',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'ceet_lecture_hall_2',
+    name: 'CEET Lecture Hall 2',
+    collegeOrZone: 'CEET (Engineering)',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'colpas_lecture_theatre',
+    name: 'COLPAS Lecture Theatre',
+    collegeOrZone: 'COLPAS (Physical & Applied Sciences)',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'colnas_lecture_theatre',
+    name: 'COLNAS Lecture Theatre',
+    collegeOrZone: 'COLNAS (Natural Sciences)',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'colmas_ican_theatre',
+    name: 'COLMAS / ICAN Lecture Theatre',
+    collegeOrZone: 'COLMAS (Management Sciences)',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'cnrem_lecture_complex',
+    name: 'CNREM Lecture Complex',
+    collegeOrZone: 'CNREM (Natural Resources)',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'cafst_lecture_hall',
+    name: 'CAFST Lecture Hall',
+    collegeOrZone: 'CAFST (Food Sciences & Tourism)',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'new_public_lecture_theatre',
+    name: 'New Public Lecture Theatre',
+    collegeOrZone: 'Central Campus',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'tetfund_etf_hall',
+    name: 'TETFund / ETF Lecture Hall',
+    collegeOrZone: 'General Lecture Block',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'block_a_hall',
+    name: 'Block A Lecture Hall',
+    collegeOrZone: 'General Studies / Block A',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'block_b_hall',
+    name: 'Block B Lecture Hall',
+    collegeOrZone: 'General Studies / Block B',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+  {
+    id: 'pg_school_hall',
+    name: 'Postgraduate (PG) School Hall',
+    collegeOrZone: 'Postgraduate School',
+    lat: null,
+    lng: null,
+    defaultRadiusMeters: 50,
+    verifiedOnCampus: false,
+  },
+];

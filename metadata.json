@@ -1,0 +1,6 @@
+{
+  "name": "MOUAU Scholara",
+  "description": "MOUAU Scholara — Michael Okpara University of Agriculture, Umudike (MOUAU) student course, assignment, CBT mock exam, and Course Rep attendance portal.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="notes"
+        android:shortcutLongLabel="@string/shortcut_notes_long"
+        android:shortcutShortLabel="@string/shortcut_notes_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://ais-pre-i7in2bwy53cd4x7b4pyauz-664544718.europe-west2.run.app/?view=notes"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetPackage="com.mouau.scholara" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="attendance"
+        android:shortcutLongLabel="@string/shortcut_qr_long"
+        android:shortcutShortLabel="@string/shortcut_qr_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://ais-pre-i7in2bwy53cd4x7b4pyauz-664544718.europe-west2.run.app/?view=attendance"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetPackage="com.mouau.scholara" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="cbt"
+        android:shortcutLongLabel="@string/shortcut_cbt_long"
+        android:shortcutShortLabel="@string/shortcut_cbt_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://ais-pre-i7in2bwy53cd4x7b4pyauz-664544718.europe-west2.run.app/?view=hub&amp;tab=cbt"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetPackage="com.mouau.scholara" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="updates"
+        android:shortcutLongLabel="@string/shortcut_updates_long"
+        android:shortcutShortLabel="@string/shortcut_updates_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="https://ais-pre-i7in2bwy53cd4x7b4pyauz-664544718.europe-west2.run.app/?view=announcements"
+            android:targetClass="com.google.androidbrowserhelper.trusted.LauncherActivity"
+            android:targetPackage="com.mouau.scholara" />
+    </shortcut>
+</shortcuts>

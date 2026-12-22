@@ -1,0 +1,69 @@
+plugins {
+    id 'com.android.application'
+}
+
+def appHost = (project.findProperty('APP_HOST') ?: 'ais-pre-i7in2bwy53cd4x7b4pyauz-664544718.europe-west2.run.app').toString().trim()
+def appVersionCode = (project.findProperty('APP_VERSION_CODE') ?: '1').toString().toInteger()
+def appVersionName = (project.findProperty('APP_VERSION_NAME') ?: '1.0.0').toString().trim()
+
+def keystorePath = System.getenv('ANDROID_KEYSTORE_PATH')
+def keystorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def keyAlias = System.getenv('ANDROID_KEY_ALIAS')
+def keyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+def hasSigningConfig = keystorePath && keystorePassword && keyAlias && keyPassword && file(keystorePath).exists()
+
+android {
+    namespace 'com.mouau.scholara'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.mouau.scholara'
+        minSdk 23
+        targetSdk 35
+        versionCode appVersionCode
+        versionName appVersionName
+
+        resValue 'string', 'app_name', 'MOUAU Scholara'
+        resValue 'string', 'host_name', appHost
+        resValue 'string', 'launch_url', "https://${appHost}"
+        resValue 'string', 'asset_statements', "[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://${appHost}\"}}]"
+        manifestPlaceholders = [
+            appHost: appHost
+        ]
+    }
+
+    signingConfigs {
+        release {
+            if (hasSigningConfig) {
+                storeFile file(keystorePath)
+                storePassword keystorePassword
+                keyAlias keyAlias
+                keyPassword keyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (hasSigningConfig) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix ''
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    implementation 'androidx.browser:browser:1.8.0'
+}
